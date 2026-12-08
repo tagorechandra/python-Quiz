@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Python Type Conversion Quiz</title>
+<meta name="claude:search" content="A one-attempt Python type conversion quiz with 20 questions: 16 concept multiple-choice questions and 4 code questions. After submitting, a separate report card page shows the score, grade, breakdown and answer key, with a shareable report card image. Looks like an exam and certificate page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1c2030;--mu:#667;--bd:#dde1ec;--ac:#3b5bdb;--ok:#2b8a3e;--okb:#e6f6ea;--no:#c92a2a;--nob:#fdeaea;--cb:#1e2233;--ct:#e8ecff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12141c;--card:#1b1e2a;--tx:#e9ebf4;--mu:#9aa0b4;--bd:#2d3244;--ac:#7c93ff;--ok:#69db7c;--okb:#173222;--no:#ff8787;--nob:#3a1a1d;--cb:#0d0f16}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12141c;--card:#1b1e2a;--tx:#e9ebf4;--mu:#9aa0b4;--bd:#2d3244;--ac:#7c93ff;--ok:#69db7c;--okb:#173222;--no:#ff8787;--nob:#3a1a1d;--cb:#0d0f16}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;color:var(--mu);font-size:.9rem}
+.pb{height:6px;background:var(--bd);border-radius:4px;margin-top:4px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--ac)}
+.q,.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--no)}
+.tag{font-size:.75rem;color:var(--ac);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.q h3{margin:2px 0 8px;font-size:1rem}
+pre{background:var(--cb);color:var(--ct);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+label.o:hover{border-color:var(--ac)}label.o input{margin-top:4px}
+.c{background:var(--okb);border-color:var(--ok)!important}.x{background:var(--nob);border-color:var(--no)!important}
+.o.c,.o.x{padding:9px 10px;border:1px solid;border-radius:8px;margin:6px 0}
+.ex{margin-top:8px;padding:10px;border-radius:8px;background:var(--bg);font-size:.92rem}
+input.nm{width:100%;font:inherit;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;margin:4px 6px 4px 0}
+button.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.err{color:var(--no);min-height:1.4em;font-size:.92rem}.hid{display:none}
+.hero{background:linear-gradient(145deg,#1d1b4b,#3b2f8f 55%,#0e7490);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.hero small{opacity:.75;letter-spacing:.12em;text-transform:uppercase}.hero h2{margin:6px 0 0;font-size:1.4rem}
+.ring{width:150px;height:150px;margin:12px auto 4px;display:block}
+.bars div{margin:8px 0;text-align:left;font-size:.88rem}.bars b{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:3px;overflow:hidden}.bars i{display:block;height:100%;background:#7ef0c5}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.dots span{width:22px;height:22px;border-radius:50%;font-size:.7rem;line-height:22px;background:#e5484d}.dots .g{background:#30c48d;color:#06281c}
+#tm{float:right;font-weight:700}
+img.card{width:100%;max-width:360px;border-radius:14px;display:block;margin:10px auto;border:1px solid var(--bd)}
+</style></head><body><div class="w">
+
+<div id="vq" class="hid">
+<h1>🐍 Python Type Conversion Quiz</h1>
+<p class="sub">20 questions: 16 concept MCQs + 4 code questions. <b>One attempt only</b>, <b>30 seconds per question</b>.</p>
+<div id="st"><div class="box"><label for="nm"><b>Your name</b> (shown on the report card)</label><br><input id="nm" class="nm" maxlength="30" placeholder="e.g. Asha"></div>
+<div class="box">⏱ Each question gets <b>30 seconds</b>. When time is up, the next question opens automatically. You can’t go back, and unanswered questions count as wrong.</div><button id="go">Start quiz</button></div>
+<div id="play" class="hid"><div class="bar"><span id="cnt"></span><span id="tm"></span><div class="pb"><i id="pb"></i></div></div>
+<div id="qs"></div>
+<div class="err" id="err"></div>
+<button id="sub">Next</button></div>
+</div>
+
+<div id="vr" class="hid">
+<div class="hero" id="hero"></div>
+<div class="box"><h3 style="margin-top:0">Share your report card</h3>
+<img id="cimg" class="card" alt="Report card">
+<p class="sub">Press and hold the image to save it, or use the buttons below.</p>
+<button id="shb">Share</button><button id="cpb" class="s">Copy summary</button><div class="err" id="shm"></div></div>
+<h2>Answer key &amp; review</h2><div id="rev"></div>
+<p class="sub">This quiz can be taken once per browser, so your report stays here.</p>
+</div>
+</div>
+<script>
+const Q=[
+{q:"What does int() do when given a float such as 7.9?",o:["Rounds to 8","Truncates toward zero, giving 7","Raises ValueError","Returns 7.9 unchanged"],a:1,e:"int() truncates toward zero; it never rounds."},
+{q:"bool is a subclass of which built-in type?",o:["str","float","int","object only"],a:2,e:"True behaves like 1 and False like 0 in numeric operations."},
+{q:"Which of these values is falsy?",o:["'0'","[0]","[]","'False'"],a:2,e:"Empty collections are falsy. Non-empty strings and lists are truthy, whatever they contain."},
+{q:"How does Python 3's round() treat an exact halfway value like 2.5?",o:["Always rounds up","Always rounds down","Rounds to the nearest even number","Raises an error"],a:2,e:"Ties-to-even: round(2.5) is 2 and round(3.5) is 4."},
+{q:"What is the difference between == and is?",o:["No difference","== compares values; is compares object identity","== compares identity; is compares values","is works only on numbers"],a:1,e:"Do not use 'is' to compare numbers or strings."},
+{q:"What is the type of 10 + 2.5?",o:["int","float","str","complex"],a:1,e:"Implicit conversion promotes the int to float."},
+{q:"Why does int('12.0') fail?",o:["Strings can never become ints","int() cannot parse a string containing a decimal point","12.0 is too large","Python forbids it only in Python 2"],a:1,e:"It raises ValueError. int(float('12.0')) works and returns 12."},
+{q:"What does the second argument of int('101', 2) specify?",o:["Number of digits","The base of the number in the string","Rounding mode","Minimum value"],a:1,e:"It is the base, so int('101', 2) is 5."},
+{q:"What does str(None) return?",o:["An empty string","The string 'None'","None","It raises TypeError"],a:1,e:"None is falsy, but str(None) is the text 'None'."},
+{q:"What is the type of 10 // 3 when both operands are ints?",o:["float","int","str","bool"],a:1,e:"Floor division of ints returns an int (3). 10 / 3 returns a float."},
+{q:"What does bytes('abc', 'utf-8') do?",o:["Converts to a list of ints","Encodes the text into a bytes object","Converts to hexadecimal text","Raises TypeError"],a:1,e:"The text is encoded using UTF-8, giving b'abc'."},
+{q:"What does tuple('abc') return?",o:["('abc')","('a', 'b', 'c')","(97, 98, 99)","['a', 'b', 'c']"],a:1,e:"A string is iterated character by character."},
+{q:"After y = list(x) where x is a list, how do x and y relate?",o:["They are the same object","They are separate objects with equal values","They share memory but differ in value","y is a tuple"],a:1,e:"list() builds a new list, so x == y is True but x is y is False."},
+{q:"Which function always rounds a float down to the next lower integer?",o:["int()","round()","math.floor()","abs()"],a:2,e:"For negatives, floor(-3.2) is -4, while int(-3.2) is -3."},
+{q:"What does set([1, 2, 2, 3]) guarantee?",o:["Sorted order","Duplicates are removed; order is not guaranteed","Original order is kept","Duplicates are kept"],a:1,e:"A set holds distinct values and is unordered."},
+{q:"What is bool('False')?",o:["False","True","ValueError","None"],a:1,e:"Any non-empty string is truthy, even the text 'False'."},
+{c:`print(int(-3.99), round(3.5), round(-3.5))`,q:"What is the output?",o:["-4 4 -4","-3 4 -4","-3 3 -3","-3 4 -3"],a:1,e:"int() truncates toward zero (-3); ties-to-even gives round(3.5)=4 and round(-3.5)=-4."},
+{c:`print(bool("0"), bool([0]), bool({}), bool(0.0))`,q:"What is the output?",o:["False False False False","True True False False","True False False False","True True True False"],a:1,e:"'0' and [0] are non-empty (truthy); {} and 0.0 are falsy."},
+{c:`x = "10.5"\nprint(int(x))`,q:"What happens when this runs?",o:["Prints 10","Prints 11","ValueError","TypeError"],a:2,e:"int() cannot parse a string with a decimal point. Use int(float(x))."},
+{c:`x = [1, 2, 2, 3, 3, 3]\nprint(len(set(x)), 10 // 4, True + True)`,q:"What is the output?",o:["6 2.5 2","3 2 2","3 2.5 1","3 2 1"],a:1,e:"set has 3 distinct values; 10 // 4 is 2; True + True is 2."}
+];
+const N=Q.length,L="ABCD",K="pyquiz-result-v1",$=id=>document.getElementById(id);
+let R=null;try{R=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+const ans=Array(N).fill(-1);
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function buildQuiz(){$("qs").innerHTML="";[Q[CUR]].forEach((d)=>{const i=CUR;const s=mk("div","q");
+s.append(mk("div","tag",(d.c?"Code question":"Concept")+" · Q"+(i+1)));
+if(d.c)s.append(mk("pre",0,d.c));s.append(mk("h3",0,d.q));
+d.o.forEach((o,j)=>{const l=mk("label","o"),r=document.createElement("input");r.type="radio";r.name="q"+i;
+r.onchange=()=>{ans[i]=j;save()};
+l.append(r,mk("span",0,L[j]+". "+o));s.append(l)});$("qs").append(s)})}
+let CUR=0,NAME="Anonymous",END=0,TI=null;const PK="pyquiz-progress-v1",SEC=30000;
+function save(){try{localStorage.setItem(PK,JSON.stringify({name:NAME,ans,cur:CUR,end:END}))}catch(e){}}
+function show(){buildQuiz();$("cnt").textContent="Question "+(CUR+1)+" / "+N;$("sub").textContent=CUR===N-1?"Finish":"Next";tick()}
+function tick(){clearInterval(TI);const f=()=>{const ms=END-Date.now();$("tm").textContent="⏱ "+Math.max(0,Math.ceil(ms/1000))+"s";$("tm").style.color=ms<=10000?"var(--no)":"";$("pb").style.width=Math.max(0,ms/SEC*100)+"%";if(ms<=0)next()};f();TI=setInterval(f,200)}
+function next(){clearInterval(TI);if(CUR>=N-1){finish();return}CUR++;END=Date.now()+SEC;save();show()}
+function begin(){$("st").className="hid";$("play").className="";show()}
+$("go").onclick=()=>{NAME=$("nm").value.trim()||"Anonymous";END=Date.now()+SEC;save();begin()};
+$("sub").onclick=next;
+function finish(){clearInterval(TI);try{localStorage.removeItem(PK)}catch(e){}const left=0,armed=true;
+if(left){$("err").textContent="Please answer all questions ("+left+" left).";armed=false;return}
+if(!armed){armed=true;$("err").textContent="This is final and can't be retaken. Click Submit again to confirm.";return}
+R={name:NAME,ans,date:new Date().toDateString()};
+try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}
+location.hash="report";route()};
+function grade(p){return p>=90?"Python Master 🏆":p>=70?"Python Pro 🚀":p>=50?"Rising Learner 🌱":"Keep Practising 💪"}
+function calc(){let sc=0,cs=0,ks=0;Q.forEach((d,i)=>{if(R.ans[i]===d.a){sc++;d.c?ks++:cs++}});return{sc,cs,ks,p:Math.round(sc*100/N)}}
+function bar(l,v,m){return `<div>${l}: ${v}/${m}<b><i style="width:${v*100/m}%"></i></b></div>`}
+function report(){const r=calc(),h=$("hero");h.innerHTML="";
+const C=2*Math.PI*60;
+h.innerHTML=`<small>Python Type Conversion · Report Card</small><h2></h2>
+<svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/><circle cx="75" cy="75" r="60" fill="none" stroke="#7ef0c5" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*r.p/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="76" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">${r.sc}/${N}</text><text x="75" y="98" text-anchor="middle" fill="#fff" font-size="14" opacity=".8">${r.p}%</text></svg>
+<div style="font-weight:700;font-size:1.1rem">${grade(r.p)}</div>
+<div class="bars">${bar("Concept questions",r.cs,16)}${bar("Code questions",r.ks,4)}</div><div class="dots"></div>
+<small style="display:block;margin-top:12px">${R.date}</small>`;
+h.querySelector("h2").textContent=R.name;
+const dd=h.querySelector(".dots");Q.forEach((d,i)=>dd.append(mk("span",R.ans[i]===d.a?"g":"",i+1)));
+const rv=$("rev");rv.innerHTML="";
+Q.forEach((d,i)=>{const ok=R.ans[i]===d.a,s=mk("div","q "+(ok?"ok":"bad"));
+s.append(mk("div","tag",(ok?"✅ Correct":"❌ Incorrect")+" · Q"+(i+1)));if(d.c)s.append(mk("pre",0,d.c));s.append(mk("h3",0,d.q));
+d.o.forEach((o,j)=>s.append(mk("div","o"+(j===d.a?" c":j===R.ans[i]?" x":""),L[j]+". "+o+(j===d.a?"  ← correct":j===R.ans[i]?"  ← your answer":""))));
+s.append(mk("div","ex","Key: "+L[d.a]+". "+d.e));rv.append(s)});
+$("cimg").src=card(r)}
+function card(r){const c=document.createElement("canvas");c.width=720;c.height=900;const x=c.getContext("2d");
+const g=x.createLinearGradient(0,0,720,900);g.addColorStop(0,"#1d1b4b");g.addColorStop(.55,"#3b2f8f");g.addColorStop(1,"#0e7490");x.fillStyle=g;x.fillRect(0,0,720,900);
+x.textAlign="center";x.fillStyle="rgba(255,255,255,.75)";x.font="600 24px system-ui,sans-serif";x.fillText("PYTHON TYPE CONVERSION · REPORT CARD",360,80);
+x.fillStyle="#fff";x.font="700 52px system-ui,sans-serif";x.fillText(R.name.slice(0,22),360,170);
+x.lineWidth=26;x.lineCap="round";x.strokeStyle="rgba(255,255,255,.2)";x.beginPath();x.arc(360,360,120,0,7);x.stroke();
+x.strokeStyle="#7ef0c5";x.beginPath();x.arc(360,360,120,-Math.PI/2,-Math.PI/2+2*Math.PI*r.p/100);x.stroke();
+x.fillStyle="#fff";x.font="700 80px system-ui,sans-serif";x.fillText(r.sc+"/"+N,360,380);x.font="600 28px system-ui,sans-serif";x.fillText(r.p+"%",360,420);
+x.font="700 38px system-ui,sans-serif";x.fillText(grade(r.p).replace(/[^\x00-\x7F]/g,"").trim(),360,570);
+x.font="26px system-ui,sans-serif";x.fillText("Concept "+r.cs+"/16   ·   Code "+r.ks+"/4",360,625);
+for(let i=0;i<N;i++){x.fillStyle=R.ans[i]===Q[i].a?"#30c48d":"#e5484d";x.beginPath();x.arc(110+(i%10)*55,710+Math.floor(i/10)*55,20,0,7);x.fill();x.fillStyle="#fff";x.font="600 17px system-ui,sans-serif";x.fillText(i+1,110+(i%10)*55,716+Math.floor(i/10)*55)}
+x.fillStyle="rgba(255,255,255,.7)";x.font="22px system-ui,sans-serif";x.fillText(R.date,360,860);return c.toDataURL("image/png")}
+function summary(){const r=calc();return R.name+" scored "+r.sc+"/"+N+" ("+r.p+"%) on the Python Type Conversion Quiz: "+grade(r.p).replace(/[^\x00-\x7F]/g,"").trim()+". Can you beat it? "+location.href.split("#")[0]}
+$("cpb").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("shm").style.color="var(--ok)";$("shm").textContent="Summary copied!"}catch(e){$("shm").style.color="var(--no)";$("shm").textContent="Copy blocked. Press and hold the image to save it instead."}};
+$("shb").onclick=async()=>{try{const b=await (await fetch($("cimg").src)).blob(),f=new File([b],"python-report-card.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:summary()});else if(navigator.share)await navigator.share({text:summary()});else throw 0}
+catch(e){if(e&&e.name==="AbortError")return;$("shm").style.color="var(--no)";$("shm").textContent="Sharing isn't available here. Press and hold the image to save it, or copy the summary."}};
+let built=false;
+function route(){if(R){$("vq").className="hid";$("vr").className="";if(location.hash!=="#report")location.hash="report";report()}
+else{$("vr").className="hid";$("vq").className="";if(!built){built=true;let P=null;try{P=JSON.parse(localStorage.getItem(PK)||"null")}catch(e){}if(P){NAME=P.name;P.ans.forEach((v,i)=>ans[i]=v);CUR=P.cur;END=P.end;ans[CUR]=-1;while(Date.now()>END&&CUR<N-1){CUR++;END+=SEC}if(Date.now()>END){finish();return}begin()}}}}
+window.addEventListener("hashchange",()=>{if(R&&location.hash!=="#report")location.hash="report"});
+route();
+</script></body></html>
